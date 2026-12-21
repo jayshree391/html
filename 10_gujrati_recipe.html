@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>રસોઈ અને વધુ — Gujarati Recipes & Lab</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #ea580c;
+      --primary-soft: #ffedd5;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    body.ocean-cyan {
+      --bg: #e0f7fa;
+      --surface: #f0fcff;
+      --primary: #0284c7;
+      --primary-soft: #bae6fd;
+      --border: #7dd3fc;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Gujarati", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 12px 20px;
+    }
+    body.ocean-cyan header { background: rgba(240, 252, 255, 0.94); }
+
+    .nav-wrap {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .logo-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 1.15rem;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-btn, .tool-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 12px; border-radius: 9px; cursor: pointer; font-size: 0.88rem;
+    }
+    .nav-btn.active, .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    main { max-width: 1280px; margin: 24px auto; padding: 0 20px 56px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .hero {
+      position: relative; border-radius: 18px; overflow: hidden; min-height: 290px;
+      display: flex; align-items: flex-end; margin-bottom: 24px; border: 1px solid var(--border);
+    }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: relative; z-index: 2; width: 100%; padding: 28px;
+      background: linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(15,23,42,0.84) 100%); color: #fff;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .hero p { margin: 0 0 14px; max-width: 680px; opacity: 0.94; }
+
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 1024px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .grid-4 { grid-template-columns: 1fr; } }
+
+    .recipe-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .recipe-photo { width: 100%; height: 156px; object-fit: cover; display: block; background: var(--primary-soft); }
+    .recipe-body { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .recipe-title { font-weight: 700; margin: 0; }
+    .recipe-meta { font-size: 0.82rem; color: var(--muted); }
+
+    .pattern-list .recipe-card { flex-direction: row; align-items: center; }
+    .pattern-list .recipe-photo { width: 132px; height: 104px; flex-shrink: 0; }
+
+    .stories-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 1024px) { .stories-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px)  { .stories-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px)  { .stories-grid { grid-template-columns: 1fr; } }
+
+    .story-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; }
+    .story-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+    .story-card .p { padding: 12px; }
+
+    .shaadi-banner { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; margin-bottom: 18px; }
+    .shaadi-banner img { width: 180px; height: 180px; object-fit: cover; border-radius: 12px; }
+    @media (max-width: 640px) { .shaadi-banner { grid-template-columns: 1fr; } .shaadi-banner img { width: 100%; height: 220px; } }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font: inherit; }
+    .msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: var(--primary-soft); font-size: 0.92rem; }
+    .demo-50 { width: 50%; border: 2px dashed var(--primary); padding: 10px; border-radius: 8px; }
+    .demo-500px { width: 500px; max-width: 100%; border: 2px solid var(--text); padding: 10px; border-radius: 8px; }
+    iframe { width: 100%; height: 240px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    dialog { border: 1px solid var(--border); border-radius: var(--radius); max-width: 520px; width: 92%; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo-badge">ર</div>
+        <span>ગુજરાતી રસોઈ (Gujarati Food Hub)</span>
+      </div>
+      <nav id="mainNav">
+        <button class="nav-btn active" data-tab="home">Home</button>
+        <button class="nav-btn" data-tab="categories">Categories (6)</button>
+        <button class="nav-btn" data-tab="detail">Recipe Detail</button>
+        <button class="nav-btn" data-tab="stories">Stories (20)</button>
+        <button class="nav-btn" data-tab="shaadi">Shaadi Form</button>
+        <button class="nav-btn" data-tab="forgot">Forgot Password</button>
+        <button class="nav-btn" data-tab="lab">Iframe & Extensions</button>
+      </nav>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <label class="tool-btn" style="margin:0;cursor:pointer;">
+          Upload Photo <input id="photoUpload" type="file" accept="image/*" hidden />
+        </label>
+        <button class="tool-btn" id="themeToggle">Ocean Cyan Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="panel active">
+      <div class="hero">
+        <img id="heroImg" alt="Gujarati Thali" />
+        <div class="hero-overlay">
+          <h1>પરંપરાગત ગુજરાતી રસોઈ અને વેબ લેબ</h1>
+          <p>Real food &amp; snack photos wired with automatic local fallback + instant custom photo upload.</p>
+          <div id="homeCatLinks" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>12 Featured Recipes</h2>
+          <p class="recipe-meta">4 recipes per row on desktop • Common navigation across all pages</p>
+        </div>
+        <input id="recipeSearch" style="max-width:260px;" placeholder="Search recipe (e.g. પનીર, નાસ્તો)..." />
+      </div>
+      <div id="homeRecipesGrid" class="grid-4"></div>
+    </section>
+
+    <section id="categories" class="panel">
+      <div class="section-head">
+        <div>
+          <h2 id="catTitle">Category</h2>
+          <p class="recipe-meta">6 recipes per category with 2 switchable layout patterns</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="tool-btn active" data-pattern="grid">Pattern 1: Card Grid</button>
+          <button class="tool-btn" data-pattern="list">Pattern 2: Compact List</button>
+        </div>
+      </div>
+      <div id="catTabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"></div>
+      <div id="catRecipesContainer" class="grid-4"></div>
+    </section>
+
+    <section id="detail" class="panel">
+      <div id="detailCard" class="card" style="margin-bottom:20px;"></div>
+      <h3>સમાન કેટેગરીની અન્ય વાનગીઓ (Same Category)</h3>
+      <div id="relatedRecipesGrid" class="grid-4"></div>
+    </section>
+
+    <section id="stories" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>20 Responsive Stories</h2>
+          <p class="recipe-meta">Large: 4/line • Medium: 3/line • Small: 2/line • Mobile: 1/line</p>
+        </div>
+      </div>
+      <div id="storiesGrid" class="stories-grid"></div>
+    </section>
+
+    <section id="shaadi" class="panel">
+      <div class="card">
+        <div class="shaadi-banner">
+          <img id="shaadiImg" alt="Traditional Indian couple" />
+          <div>
+            <h2>Shaadi.com Registration Form</h2>
+            <p class="recipe-meta">Profiles are saved locally in your browser so you can test entries across reloads.</p>
+          </div>
+        </div>
+        <form id="shaadiForm" class="form-grid">
+          <div><label>Full Name</label><input required name="name" placeholder="e.g. Aarav Patel" /></div>
+          <div><label>Email</label><input required type="email" name="email" placeholder="aarav@example.com" /></div>
+          <div><label>Gender</label><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div><label>Age</label><input required type="number" min="18" max="80" name="age" value="26" /></div>
+          <div><label>Community / Mother Tongue</label><input required name="community" placeholder="Gujarati" /></div>
+          <div><label>City</label><input required name="city" placeholder="Ahmedabad" /></div>
+          <div style="grid-column:1/-1;"><button class="nav-btn active" type="submit">Register Profile</button></div>
+        </form>
+        <div id="shaadiResult" class="msg" hidden></div>
+        <div id="shaadiList" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <section id="forgot" class="panel">
+      <div class="card" style="max-width:520px;">
+        <h2>Forgot Password</h2>
+        <div id="step1">
+          <label>Registered Email</label>
+          <input id="fpEmail" type="email" placeholder="you@example.com" />
+          <button class="nav-btn active" style="margin-top:10px;" id="sendOtpBtn">Send OTP</button>
+        </div>
+        <div id="step2" hidden style="margin-top:12px;">
+          <label>Enter OTP (Demo: 1234)</label>
+          <input id="fpOtp" placeholder="1234" />
+          <label style="margin-top:8px;">New Password</label>
+          <input id="fpNewPass" type="password" placeholder="New password" />
+          <button class="nav-btn active" style="margin-top:10px;" id="resetPassBtn">Reset Password</button>
+        </div>
+        <div id="fpMsg" class="msg" hidden></div>
+      </div>
+    </section>
+
+    <section id="lab" class="panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Width Demo: <code>width="50%"</code> vs <code>width="500px"</code></h2>
+        <div class="demo-50" style="margin-bottom:10px;">50% of screen width (fluid)</div>
+        <div class="demo-500px">500px fixed width (responsive cap on small screens)</div>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <h2>&lt;iframe&gt; Media Viewer (PDF / Audio / Video / Docs / Excel)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button class="tool-btn active" data-media="doc">Doc / Notes Preview</button>
+          <button class="tool-btn" data-media="pdf">PDF Sample</button>
+          <button class="tool-btn" data-media="sheet">Excel / CSV Preview</button>
+          <button class="tool-btn" data-media="audio">Audio Player</button>
+          <button class="tool-btn" data-media="video">Video Player</button>
+        </div>
+        <iframe id="mediaFrame" title="Media Preview"></iframe>
+      </div>
+      <div class="card">
+        <h2>Browser AI &amp; VPN Extensions Checklist</h2>
+        <ul>
+          <li><strong>Muse AI:</strong> Chrome extension for browser-side AI assistance and summarization.</li>
+          <li><strong>Urban VPN (AI):</strong> Browser/VPN extension for routing traffic across regions.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="storyDialog">
+    <img id="storyModalImg" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px;" alt="Story visual" />
+    <h3 id="storyModalTitle"></h3>
+    <p id="storyModalBody"></p>
+    <button class="nav-btn active" onclick="document.getElementById('storyDialog').close()">Close</button>
+  </dialog>
+
+  <script>
+    const PHOTOS = {
+      thali: {
+        url: "https://img.magnific.com/premium-psd/traditional-indian-veg-thali-meal-served-brass-plate_1490154-3162.jpg?semt=ais_hybrid&w=740&q=80",
+        fallback: "images/gujarati-thali.png"
+      },
+      paneer: {
+        url: "https://www.indianhealthyrecipes.com/wp-content/uploads/2023/07/paneer-butter-masala-recipe.jpg",
+        fallback: "images/paneer-masala.png"
+      },
+      breakfast: {
+        url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJPh2NT5lBwTfJ4WmLYbBu543tW0_jS3p9K1PNnTozrHD7sBhiegjj95SzLFYRVdcB-dMeSyfZiH-Oav8GGXrz4f6iGmb8cMhQcZ3v9c_k0dmeNbFDvaTLmvgsc8yT2lGVkSzPKE0Ia1rp/s640/fafda+jalebi.jpeg",
+        fallback: "images/fafda-jalebi.png"
+      },
+      couple: {
+        url: "https://i.etsystatic.com/20649515/r/il/8c46d8/8123678245/il_fullxfull.8123678245_hl00.jpg",
+        fallback: "images/shaadi-couple.png"
+      }
+    };
+
+    function bindPhoto(imgEl, key) {
+      const entry = PHOTOS[key];
+      imgEl.src = entry.url;
+      imgEl.onerror = () => {
+        if (imgEl.dataset.fallbackApplied) return;
+        imgEl.dataset.fallbackApplied = "1";
+        imgEl.src = entry.fallback;
+      };
+    }
+
+    const CATEGORIES = [
+      { id: "breakfast", name: "નાસ્તો (Breakfast)", photoKey: "breakfast" },
+      { id: "paneer", name: "પનીર (Paneer)", photoKey: "paneer" },
+      { id: "curry", name: "શાક (Curry)", photoKey: "thali" },
+      { id: "farsan", name: "ફરસાણ (Farsan)", photoKey: "breakfast" },
+      { id: "sweet", name: "મીઠાઈ (Sweets)", photoKey: "thali" },
+      { id: "drinks", name: "પીણાં (Drinks)", photoKey: "paneer" }
+    ];
+
+    const RECIPES = [];
+    CATEGORIES.forEach((cat) => {
+      for (let i = 1; i <= 6; i++) {
+        RECIPES.push({
+          id: `${cat.id}-${i}`,
+          catId: cat.id,
+          catName: cat.name,
+          photoKey: cat.photoKey,
+          title: `${cat.name.split(" ")[0]} વાનગી #${i}`,
+          time: `${15 + i * 5} min`,
+          ingredients: ["ચણાનો લોટ / પનીર", "હળદર, મરચું, ધાણાજીરું", "તેલ, રાઈ, મીઠું", "કોથમીર"],
+          steps: ["તૈયારી કરો અને બધી સામગ્રી ભેગી કરો.", "મધ્યમ તાપે યોગ્ય રીતે રાંધો.", "ગરમાગરમ પીરસો."]
+        });
+      }
+    });
+
+    const HOME_RECIPES = RECIPES.slice(0, 12);
+    let currentCategory = CATEGORIES[0].id;
+    let currentPattern = "grid";
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+      document.querySelectorAll("#mainNav .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    }
+
+    function recipeCardHTML(r) {
+      const src = PHOTOS[r.photoKey].url;
+      const fallback = PHOTOS[r.photoKey].fallback;
+      return `
+        <article class="recipe-card">
+          <img class="recipe-photo" src="${src}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fallback}';}" alt="${r.title}" />
+          <div class="recipe-body">
+            <div>
+              <h3 class="recipe-title">${r.title}</h3>
+              <div class="recipe-meta">${r.catName} • ${r.time}</div>
+            </div>
+            <button class="tool-btn" onclick="openRecipeDetail('${r.id}')">View Recipe</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function openRecipeDetail(recipeId) {
+      const r = RECIPES.find(x => x.id === recipeId) || RECIPES[0];
+      const entry = PHOTOS[r.photoKey];
+      document.getElementById("detailCard").innerHTML = `
+        <img src="${entry.url}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${entry.fallback}';}" alt="${r.title}" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:14px;" />
+        <h2>${r.title}</h2>
+        <p class="recipe-meta">Category: ${r.catName} • Time: ${r.time}</p>
+        <h4>સામગ્રી (Ingredients)</h4>
+        <ul>${r.ingredients.map(i => `<li>${i}</li>`).join("")}</ul>
+        <h4>રીત (Steps)</h4>
+        <ol>${r.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+      `;
+      const related = RECIPES.filter(x => x.catId === r.catId && x.id !== r.id);
+      document.getElementById("relatedRecipesGrid").innerHTML = related.map(recipeCardHTML).join("");
+      switchTab("detail");
+    }
+
+    function renderHome(filter = "") {
+      bindPhoto(document.getElementById("heroImg"), "thali");
+      bindPhoto(document.getElementById("shaadiImg"), "couple");
+      document.getElementById("homeCatLinks").innerHTML = CATEGORIES.map(c =>
+        `<button class="tool-btn" onclick="openCategory('${c.id}')">${c.name}</button>`
+      ).join("");
+      const q = filter.trim().toLowerCase();
+      const list = q ? HOME_RECIPES.filter(r => r.title.toLowerCase().includes(q) || r.catName.toLowerCase().includes(q)) : HOME_RECIPES;
+      document.getElementById("homeRecipesGrid").innerHTML = list.map(recipeCardHTML).join("");
+    }
+
+    function openCategory(catId) {
+      currentCategory = catId;
+      switchTab("categories");
+      renderCategory();
+    }
+
+    function renderCategory() {
+      const cat = CATEGORIES.find(c => c.id === currentCategory);
+      document.getElementById("catTitle").textContent = cat.name;
+      document.getElementById("catTabs").innerHTML = CATEGORIES.map(c =>
+        `<button class="tool-btn ${c.id === currentCategory ? "active" : ""}" onclick="openCategory('${c.id}')">${c.name}</button>`
+      ).join("");
+      const container = document.getElementById("catRecipesContainer");
+      container.className = currentPattern === "list" ? "grid-4 pattern-list" : "grid-4";
+      container.innerHTML = RECIPES.filter(r => r.catId === currentCategory).map(recipeCardHTML).join("");
+    }
+
+    function renderStories() {
+      const keys = ["thali", "breakfast", "paneer", "couple"];
+      document.getElementById("storiesGrid").innerHTML = Array.from({ length: 20 }, (_, i) => {
+        const n = i + 1;
+        const key = keys[i % keys.length];
+        const entry = PHOTOS[key];
+        return `
+          <div class="story-card" onclick="openStory(${n}, '${key}')">
+            <img src="${entry.url}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${entry.fallback}';}" alt="Story ${n}" />
+            <div class="p">
+              <strong>Story #${n}</strong>
+              <p class="recipe-meta">Tap to read story ${n}.</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openStory(n, key) {
+      bindPhoto(document.getElementById("storyModalImg"), key);
+      document.getElementById("storyModalTitle").textContent = `Story #${n}`;
+      document.getElementById("storyModalBody").textContent = `આ વાર્તા #${n} છે — નાના પ્રયાસોથી મોટા પરિણામ મળે છે.`;
+      document.getElementById("storyDialog").showModal();
+    }
+
+    function renderShaadiProfiles() {
+      const profiles = JSON.parse(localStorage.getItem("shaadi_profiles") || "[]");
+      const wrap = document.getElementById("shaadiList");
+      if (!profiles.length) { wrap.innerHTML = ""; return; }
+      wrap.innerHTML = "<h4>Saved Profiles</h4><ul>" + profiles.map(p =>
+        `<li><strong>${p.name}</strong> (${p.age}, ${p.gender}) — ${p.community}, ${p.city}</li>`
+      ).join("") + "</ul>";
+    }
+
+    document.getElementById("photoUpload").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      Object.keys(PHOTOS).forEach(k => { PHOTOS[k].url = objectUrl; });
+      renderHome(document.getElementById("recipeSearch").value);
+      renderCategory();
+      renderStories();
+    });
+
+    document.querySelectorAll("#mainNav .nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("themeToggle").addEventListener("click", () => document.body.classList.toggle("ocean-cyan"));
+    document.getElementById("recipeSearch").addEventListener("input", e => renderHome(e.target.value));
+    document.querySelectorAll("[data-pattern]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentPattern = btn.dataset.pattern;
+        document.querySelectorAll("[data-pattern]").forEach(b => b.classList.toggle("active", b === btn));
+        renderCategory();
+      });
+    });
+
+    document.getElementById("shaadiForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const profiles = JSON.parse(localStorage.getItem("shaadi_profiles") || "[]");
+      profiles.unshift(data);
+      localStorage.setItem("shaadi_profiles", JSON.stringify(profiles));
+      const box = document.getElementById("shaadiResult");
+      box.hidden = false;
+      box.textContent = `Saved profile for ${data.name} (${data.city}).`;
+      renderShaadiProfiles();
+    });
+
+    document.getElementById("sendOtpBtn").addEventListener("click", () => {
+      const email = document.getElementById("fpEmail").value.trim();
+      const msg = document.getElementById("fpMsg");
+      msg.hidden = false;
+      if (!email) { msg.textContent = "Please enter an email."; return; }
+      document.getElementById("step2").hidden = false;
+      msg.textContent = `Demo OTP sent to ${email}. Use 1234 to reset.`;
+    });
+
+    document.getElementById("resetPassBtn").addEventListener("click", () => {
+      const otp = document.getElementById("fpOtp").value.trim();
+      const pass = document.getElementById("fpNewPass").value;
+      const msg = document.getElementById("fpMsg");
+      msg.hidden = false;
+      msg.textContent = (otp === "1234" && pass.length >= 4) ? "Password reset successful!" : "Use OTP 1234 and a 4+ character password.";
+    });
+
+    const MEDIA_HTML = {
+      doc: "<html><body style='font-family:sans-serif;padding:16px'><h3>Word / Document Preview</h3><p>Sample document inside an iframe.</p></body></html>",
+      pdf: "<html><body style='font-family:sans-serif;padding:16px'><h3>PDF Sample</h3><p>Point iframe <code>src</code> to your local PDF.</p></body></html>",
+      sheet: "<html><body style='font-family:sans-serif;padding:16px'><h3>Excel / CSV Table</h3><table border='1' cellpadding='6'><tr><th>Dish</th><th>Prep</th></tr><tr><td>Fafda</td><td>25m</td></tr></table></body></html>",
+      audio: "<html><body style='font-family:sans-serif;padding:16px'><h3>Audio Embed</h3><audio controls style='width:100%'></audio></body></html>",
+      video: "<html><body style='font-family:sans-serif;padding:16px'><h3>Video Embed</h3><video controls style='width:100%;max-height:140px'></video></body></html>"
+    };
+
+    function setMedia(type) {
+      document.querySelectorAll("[data-media]").forEach(b => b.classList.toggle("active", b.dataset.media === type));
+      document.getElementById("mediaFrame").srcdoc = MEDIA_HTML[type];
+    }
+    document.querySelectorAll("[data-media]").forEach(btn => btn.addEventListener("click", () => setMedia(btn.dataset.media)));
+
+    renderHome();
+    renderCategory();
+    renderStories();
+    renderShaadiProfiles();
+    setMedia("doc");
+  </script>
+</body>
+</html>
